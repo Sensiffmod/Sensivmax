@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENSIOBMAX.IO - LUXURY V75</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&display=swap');
+        body { background: #010409; font-family: 'Segoe UI', sans-serif; color: white; margin: 0; overflow-x: hidden; scroll-behavior: smooth; }
+        
+        /* Hiệu ứng nền */
+        body::before {
+            content: ""; position: fixed; inset: 0; z-index: -1;
+            background: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px), radial-gradient(white, rgba(255,255,255,.1) 1px, transparent 2px);
+            background-size: 350px 350px, 200px 200px; animation: stars 25s linear infinite; opacity: 0.4;
+        }
+        @keyframes stars { from { background-position: 0 0; } to { background-position: 350px 350px; } }
+
+        .fade-in { animation: fadeInUp 1s ease-out forwards; opacity: 0; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .font-cyber { font-family: 'Orbitron', sans-serif; }
+        .glass { background: rgba(13, 17, 23, 0.85); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.05); transition: all 0.5s ease; }
+        
+        .popup { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 100; display: none; align-items: center; justify-content: center; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .active-green { border-left: 5px solid #22c55e; background: rgba(34, 197, 94, 0.1); }
+        .btn-click:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+
+    <div id="notice-box" class="popup" style="display: flex;">
+        <div class="glass w-[85%] max-w-[320px] p-6 rounded-[2rem] text-center border-t-4 border-yellow-500 shadow-2xl">
+            <h3 class="font-cyber text-yellow-500 font-black mb-3 uppercase italic">Thông Báo</h3>
+            <div class="space-y-3 text-[12px] font-bold text-gray-300">
+                <p>Chào mừng bạn đến với <span class="text-blue-500 italic">SensiObMax</span></p>
+                <div class="bg-white/5 p-3 rounded-xl border border-white/10">
+                    <p class="text-white">THỜI GIAN HOẠT ĐỘNG:</p>
+                    <p class="text-yellow-400 text-lg">06h - 12h</p>
+                    <p class="text-yellow-400 text-lg">14h - 22h</p>
+                </div>
+                <p class="italic text-[10px]">Vui lòng nạp tiền trong khung giờ trên để được hỗ trợ nhanh nhất!</p>
+            </div>
+            <button onclick="closeNotice()" class="mt-5 w-full bg-yellow-600 py-3 rounded-xl font-black uppercase text-[10px] btn-click shadow-lg">Đã Hiểu & Đóng</button>
+        </div>
+    </div>
+
+    <div id="auth-screen">
+        <div class="glass w-[90%] max-w-[360px] p-8 rounded-[2.5rem] border-t-4 border-blue-600 shadow-2xl fade-in">
+            <h2 id="auth-title" class="text-xl font-black text-center text-blue-500 font-cyber italic mb-6 uppercase tracking-wider">Login System</h2>
+            <div id="auth-form" class="space-y-4">
+                <input type="text" id="user" placeholder="Tài khoản..." class="w-full bg-slate-900/50 border border-white/10 p-4 rounded-xl outline-none focus:border-blue-500 text-sm text-white">
+                <input type="password" id="pass" placeholder="Mật khẩu..." class="w-full bg-slate-900/50 border border-white/10 p-4 rounded-xl outline-none focus:border-blue-500 text-sm text-white">
+                <button onclick="doAuth()" id="auth-btn" class="w-full bg-blue-600 py-4 rounded-xl font-black uppercase text-sm btn-click shadow-lg">Đăng Nhập</button>
+                <p id="auth-switch" onclick="toggleAuth()" class="text-center text-[10px] text-gray-500 uppercase cursor-pointer italic">Chưa có tài khoản? Đăng ký ngay</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-content" class="hidden">
+        <header class="p-4 flex items-center justify-between glass sticky top-0 z-50">
+            <button onclick="showMenu()" class="text-2xl btn-click">☰</button>
+            <h1 class="text-lg font-black italic text-blue-500 font-cyber">SENSIOBMAX</h1>
+            <button onclick="showBank()" class="bg-blue-600 px-4 py-1.5 rounded-full text-[10px] font-black btn-click">NẠP TIỀN</button>
+        </header>
+
+        <main class="p-4 space-y-6">
+            <div class="active-green p-4 rounded-2xl fade-in shadow-lg">
+                <div class="flex justify-between items-start">
+                    <div><p class="text-[9px] text-gray-400 font-bold uppercase tracking-widest">Hệ thống</p><h3 class="text-md font-black text-green-400 font-cyber">ONLINE</h3></div>
+                    <span class="text-[8px] bg-white/5 px-2 py-1 rounded text-gray-500 font-black uppercase italic">Admin: Huy</span>
+                </div>
+            </div>
+
+            <section class="space-y-3">
+                <h2 class="text-center text-red-500 font-black text-[10px] font-cyber tracking-[0.3em] uppercase italic">--- Fake Lag Free ---</h2>
+                <div class="grid gap-3">
+                    <div class="glass p-4 rounded-xl flex justify-between items-center border-l-2 border-red-500">
+                        <div><p class="font-black italic text-xs uppercase text-white">Netplus V8 Pro</p><p class="text-[8px] text-red-400 font-bold italic">Link4m.com/AxI17</p></div>
+                        <a href="https://link4m.com/AxI17" target="_blank" class="bg-red-600 px-5 py-2.5 rounded-lg text-[9px] font-black btn-click uppercase">Lấy Key</a>
+                    </div>
+                    <div class="glass p-4 rounded-xl flex justify-between items-center border-l-2 border-red-500">
+                        <div><p class="font-black italic text-xs uppercase text-white">Hopper V10 Ultra</p><p class="text-[8px] text-red-400 font-bold italic">Link4m.com/AxI17</p></div>
+                        <a href="https://link4m.com/AxI17" target="_blank" class="bg-red-600 px-5 py-2.5 rounded-lg text-[9px] font-black btn-click uppercase">Lấy Key</a>
+                    </div>
+                    <div class="glass p-4 rounded-xl flex justify-between items-center border-l-2 border-red-500">
+                        <div><p class="font-black italic text-xs uppercase text-white">ItachiPing V10</p><p class="text-[8px] text-red-400 font-bold italic">Link4m.com/AxI17</p></div>
+                        <a href="https://link4m.com/AxI17" target="_blank" class="bg-red-600 px-5 py-2.5 rounded-lg text-[9px] font-black btn-click uppercase">Lấy Key</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="space-y-3 pb-12">
+                <h2 class="text-center text-blue-500 font-black text-[10px] font-cyber tracking-[0.3em] uppercase italic">--- Vip Premium ---</h2>
+                <div class="grid gap-3">
+                    <div class="glass p-4 rounded-xl flex justify-between items-center border-r-4 border-blue-500">
+                        <div><h4 class="text-blue-400 font-black text-[11px] uppercase italic text-white">Fluorite iOS V1</h4><p class="text-[9px] font-bold text-gray-400 italic">Tuần: 100k - Tháng: 350k</p></div>
+                        <button onclick="showBank()" class="bg-blue-600 px-7 py-3 rounded-xl text-[10px] font-black btn-click">MUA</button>
+                    </div>
+                    <div class="glass p-4 rounded-xl flex justify-between items-center border-r-4 border-yellow-500">
+                        <div><h4 class="text-yellow-400 font-black text-[11px] uppercase italic text-white">Fluorite Android</h4><p class="text-[9px] font-bold text-gray-400 italic">Tuần: 100k - Tháng: 300k</p></div>
+                        <button onclick="showBank()" class="bg-yellow-600 px-7 py-3 rounded-xl text-[10px] font-black btn-click">MUA</button>
+                    </div>
+                    <div class="glass p-4 rounded-xl flex justify-between items-center border-r-4 border-blue-500">
+                        <div><h4 class="text-blue-400 font-black text-[11px] uppercase italic text-white">Aimlock iOS 2.5</h4><p class="text-[9px] font-bold text-gray-400 italic">Giá: 200k/Tháng</p></div>
+                        <button onclick="showBank()" class="bg-blue-600 px-7 py-3 rounded-xl text-[10px] font-black btn-click">MUA</button>
+                    </div>
+                    <div class="glass p-4 rounded-xl flex justify-between items-center border-r-4 border-blue-500">
+                        <div><h4 class="text-blue-400 font-black text-[11px] uppercase italic text-white">Antiban Pro V4</h4><p class="text-[9px] font-bold text-gray-400 italic">Giá: 150k/Tháng</p></div>
+                        <button onclick="showBank()" class="bg-blue-600 px-7 py-3 rounded-xl text-[10px] font-black btn-click">MUA</button>
+                    </div>
+                    <div class="glass p-4 rounded-xl flex justify-between items-center border-r-4 border-yellow-500">
+                        <div><h4 class="text-yellow-400 font-black text-[11px] uppercase italic text-white">Sensi VIP V40</h4><p class="text-[9px] font-bold text-gray-400 italic">Giá: 500k/Vĩnh Viễn</p></div>
+                        <button onclick="showBank()" class="bg-yellow-600 px-7 py-3 rounded-xl text-[10px] font-black btn-click">MUA</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="bank-box" class="popup">
+        <div class="glass w-[92%] max-w-[380px] p-6 rounded-[2.5rem] text-center border-t-4 border-blue-500 shadow-2xl">
+            <h3 class="font-cyber text-blue-400 font-black mb-5 uppercase italic text-lg tracking-widest text-white">Thanh Toán VIP</h3>
+            <div class="bg-white p-2 rounded-2xl inline-block mb-5 shadow-2xl">
+                <img src="https://api.vietqr.io/image/970422-0397208110-3796D5.jpg?accountName=NGUYEN%20QUOC%20HUY" class="w-52 h-52 rounded-xl">
+            </div>
+            <div class="text-[11px] font-bold text-left bg-slate-900/80 p-5 rounded-2xl mb-5 space-y-1.5 border border-white/5">
+                <p>NGÂN HÀNG: <span class="text-blue-300 italic font-black uppercase">MB BANK</span></p>
+                <p>CHỦ TK: <span class="uppercase text-white">Nguyễn Quốc Huy</span></p>
+                <p>SỐ TK: <span class="text-blue-400 underline">0397208110</span></p>
+            </div>
+            <button onclick="hideAll()" class="block w-full bg-green-600 py-4 rounded-2xl font-black uppercase text-[10px] btn-click shadow-lg">Xác nhận & Đóng</button>
+        </div>
+    </div>
+
+    <script>
+        let isRegister = false;
+
+        function closeNotice() {
+            document.getElementById('notice-box').style.opacity = '0';
+            setTimeout(() => { document.getElementById('notice-box').style.display = 'none'; }, 400);
+        }
+
+        function toggleAuth() {
+            isRegister = !isRegister;
+            const title = document.getElementById('auth-title');
+            const btn = document.getElementById('auth-btn');
+            const sw = document.getElementById('auth-switch');
+            
+            if(isRegister) {
+                title.innerText = "Register System";
+                btn.innerText = "Đăng Ký Tài Khoản";
+                sw.innerText = "Đã có tài khoản? Đăng nhập";
+            } else {
+                title.innerText = "Login System";
+                btn.innerText = "Đăng Nhập";
+                sw.innerText = "Chưa có tài khoản? Đăng ký ngay";
+            }
+        }
+
+        function doAuth() {
+            const user = document.getElementById('user').value;
+            const pass = document.getElementById('pass').value;
+            if(!user || !pass) return alert("Vui lòng nhập đầy đủ thông tin!");
+            
+            if(isRegister) {
+                alert("Đăng ký thành công! Đang chuyển hướng...");
+            }
+            
+            document.getElementById('auth-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('auth-screen').style.display = 'none';
+                document.getElementById('main-content').classList.remove('hidden');
+            }, 600);
+        }
+
+        function showBank() { document.getElementById('bank-box').style.display = 'flex'; }
+        function hideAll() { document.getElementById('bank-box').style.display = 'none'; }
+    </script>
+</body>
+</html>
+ 
